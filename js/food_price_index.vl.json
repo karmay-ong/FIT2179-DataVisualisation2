@@ -1,0 +1,120 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 850,
+  "height": 400,
+  "data": {
+    "url": "https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/data/cpi_2d.csv",
+    "format": {
+      "type": "csv"
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.division !== 'overall'"
+    },
+    {
+      "lookup": "division",
+      "from": {
+        "data": {
+          "values": [
+            {"code": "01", "label": "Food & beverages"},
+            {"code": "02", "label": "Alcohol & tobacco"},
+            {"code": "03", "label": "Clothing"},
+            {"code": "04", "label": "Housing & utilities"},
+            {"code": "05", "label": "Furnishings"},
+            {"code": "06", "label": "Health"},
+            {"code": "07", "label": "Transport"},
+            {"code": "08", "label": "Communications"},
+            {"code": "09", "label": "Recreation & culture"},
+            {"code": "10", "label": "Education"},
+            {"code": "11", "label": "Restaurants & hotels"},
+            {"code": "12", "label": "Insurance & finance"},
+            {"code": "13", "label": "Misc. goods & services"}
+          ]
+        },
+        "key": "code",
+        "fields": ["label"]
+      }
+    },
+    {
+      "calculate": "toDate(datum.date)",
+      "as": "dp"
+    },
+    {
+      "filter": "datum.dp >= toDate('2010-01-01')"
+    }
+  ],
+  "params": [
+    {
+      "name": "catBind",
+      "select": {
+        "type": "point",
+        "fields": ["label"]
+      },
+      "bind": "legend"
+    }
+  ],
+  "mark": {
+    "type": "line",
+    "strokeWidth": 2,
+    "interpolate": "monotone",
+    "point": false
+  },
+  "encoding": {
+    "x": {
+      "field": "date",
+      "type": "temporal",
+      "title": "Month",
+      "axis": {
+        "format": "%b %Y"
+      }
+    },
+    "y": {
+      "field": "index",
+      "type": "quantitative",
+      "title": "CPI Index (2010 = 100)"
+    },
+    "color": {
+      "field": "label",
+      "type": "nominal",
+      "scale": {
+        "scheme": "tableau20"
+      },
+      "legend": {
+        "title": "Category (Click to highlight)",
+        "orient": "right",
+        "columns": 1
+      }
+    },
+    "opacity": {
+      "condition": {
+        "param": "catBind",
+        "empty": true,
+        "value": 1
+      },
+      "value": 0.15
+    },
+    "strokeWidth": {
+      "condition": {
+        "param": "catBind",
+        "value": 2.5
+      },
+      "value": 0.8
+    },
+    "tooltip": [
+      {
+        "field": "label",
+        "title": "Category"
+      },
+      {
+        "field": "date",
+        "title": "Date"
+      },
+      {
+        "field": "index",
+        "title": "Index",
+        "format": ".1f"
+      }
+    ]
+  }
+}

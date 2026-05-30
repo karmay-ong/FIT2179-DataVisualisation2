@@ -1,0 +1,159 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 950,
+  "height": 340,
+  "data": {
+    "url": "https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/data/cpi_2d.csv",
+    "format": { "type": "csv" }
+  },
+  "transform": [
+    {
+      "filter": "datum.division !== 'overall'"
+    },
+    {
+      "lookup": "division",
+      "from": {
+        "data": {
+          "values": [
+            { "code": "01", "label": "Food & beverages" },
+            { "code": "02", "label": "Alcohol & tobacco" },
+            { "code": "03", "label": "Clothing" },
+            { "code": "04", "label": "Housing & utilities" },
+            { "code": "05", "label": "Furnishings" },
+            { "code": "06", "label": "Health" },
+            { "code": "07", "label": "Transport" },
+            { "code": "08", "label": "Communications" },
+            { "code": "09", "label": "Recreation & culture" },
+            { "code": "10", "label": "Education" },
+            { "code": "11", "label": "Restaurants & hotels" },
+            { "code": "12", "label": "Insurance & finance" },
+            { "code": "13", "label": "Misc. goods & services" }
+          ]
+        },
+        "key": "code",
+        "fields": ["label"]
+      }
+    },
+    {
+      "filter": "datum.label != null"
+    },
+    {
+      "filter": "datum.date === '2015-01-01' || datum.date === '2025-01-01'"
+    },
+    {
+      "calculate": "datum.date === '2015-01-01' ? datum.index : null",
+      "as": "start_raw"
+    },
+    {
+      "calculate": "datum.date === '2025-01-01' ? datum.index : null",
+      "as": "end_raw"
+    },
+    {
+      "aggregate": [
+        {
+          "op": "max",
+          "field": "start_raw",
+          "as": "start"
+        },
+        {
+          "op": "max",
+          "field": "end_raw",
+          "as": "end"
+        }
+      ],
+      "groupby": ["label", "division"]
+    },
+    {
+      "calculate": "((datum.end - datum.start) / datum.start) * 100",
+      "as": "pct_change"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 2.5
+      },
+      "encoding": {
+        "y": {
+          "field": "label",
+          "type": "nominal",
+          "sort": { "field": "end", "order": "descending" },
+          "axis": { "labelLimit": 185 },
+          "title": null
+        },
+        "x": {
+          "field": "start",
+          "type": "quantitative",
+          "title": "Price Index",
+          "scale": {
+            "zero": false,
+            "domain": [75, 185]
+          }
+        },
+        "x2": {
+          "field": "end"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.end > datum.start",
+            "value": "#C0392B"
+          },
+          "value": "#1A7A6E"
+        },
+        "tooltip": [
+          { "field": "label", "type": "nominal", "title": "Division" },
+          { "field": "start", "type": "quantitative", "title": "2015 Price", "format": ".1f" },
+          { "field": "end", "type": "quantitative", "title": "2025 Price", "format": ".1f" },
+          { "field": "pct_change", "type": "quantitative", "title": "Change (%)", "format": ".1f" }
+        ]
+      }
+    },
+    {
+      "transform": [
+        { "fold": ["start", "end"], "as": ["year_type", "price"] },
+        {
+          "calculate": "datum.year_type === 'start' ? '2015 Price Baseline' : (datum.end > datum.start ? '2025 Price (Increased)' : '2025 Price (Decreased)')",
+          "as": "Timeline Status"
+        }
+      ],
+      "mark": { "type": "point", "filled": true },
+      "encoding": {
+        "y": {
+          "field": "label",
+          "type": "nominal",
+          "sort": { "field": "end", "order": "descending" }
+        },
+        "x": { "field": "price", "type": "quantitative" },
+        "size": {
+          "condition": { "test": "datum.year_type === 'start'", "value": 75 },
+          "value": 110
+        },
+        "color": {
+          "field": "Timeline Status",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "2015 Price Baseline", 
+              "2025 Price (Increased)", 
+              "2025 Price (Decreased)"
+            ],
+            "range": ["#D4831A", "#C0392B", "#6BAED6"]
+          },
+          "legend": {
+            "title": null,
+            "orient": "bottom",
+            "offset": 15,
+            "labelFontSize": 11
+          }
+        },
+        "tooltip": [
+          { "field": "label", "type": "nominal", "title": "Division" },
+          { "field": "start", "type": "quantitative", "title": "2015 Price", "format": ".1f" },
+          { "field": "end", "type": "quantitative", "title": "2025 Price", "format": ".1f" },
+          { "field": "pct_change", "type": "quantitative", "title": "Change (%)", "format": ".1f" }
+        ]
+      }
+    }
+  ]
+}

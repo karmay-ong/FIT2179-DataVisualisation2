@@ -1,0 +1,332 @@
+
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+
+  "width": 1000,
+  "height": 500,
+  "padding": 6,
+
+  "data": [
+    {
+      "name": "tree",
+      "url": "https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/data/household_budget.csv",
+
+      "format": {
+        "type": "csv"
+      },
+
+      "transform": [
+        {
+          "type": "stratify",
+          "key": "id",
+          "parentKey": "parent"
+        },
+
+        {
+          "type": "treemap",
+          "field": "pct",
+
+          "method": "squarify",
+
+          "sort": {
+            "field": "pct",
+            "order": "descending"
+          },
+
+          "round": true,
+
+          "paddingInner": 2,
+          "paddingOuter": 4,
+
+          "paddingTop": 22,
+
+          "size": [
+            { "signal": "width" },
+            { "signal": "height" }
+          ]
+        }
+      ]
+    },
+
+    {
+      "name": "categories",
+      "source": "tree",
+
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.depth == 1"
+        }
+      ]
+    },
+
+    {
+      "name": "leaves",
+      "source": "tree",
+
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.depth == 2"
+        }
+      ]
+    },
+
+    {
+      "name": "labels",
+      "source": "leaves",
+
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "(datum.x1 - datum.x0) > 65 && (datum.y1 - datum.y0) > 35"
+        }
+      ]
+    }
+  ],
+
+  "scales": [
+    {
+      "name": "color",
+
+      "type": "linear",
+
+      "domain": [0, 25],
+
+      "range": [
+        "#BCD2E8",
+        "#1E3F66"
+      ]
+    }
+  ],
+
+  "marks": [
+    {
+      "name": "leaf_blocks",
+
+      "type": "rect",
+
+      "from": {
+        "data": "leaves"
+      },
+
+      "encode": {
+        "enter": {
+          "x": { "field": "x0" },
+          "y": { "field": "y0" },
+
+          "x2": { "field": "x1" },
+          "y2": { "field": "y1" },
+
+          "stroke": { "value": "#ffffff" },
+          "strokeWidth": { "value": 1.5 },
+
+          "tooltip": {
+            "signal": "datum.group + ': ' + format(datum.pct, '.1f') + '% (RM ' + format(datum.rm, ',') + ')'"
+          }
+        },
+
+        "update": {
+          "fill": {
+            "scale": "color",
+            "field": "pct"
+          },
+
+          "fillOpacity": { "value": 1 }
+        },
+
+        "hover": {
+          "fillOpacity": { "value": 0.9 },
+
+          "stroke": { "value": "#111" },
+
+          "strokeWidth": { "value": 2 }
+        }
+      }
+    },
+
+    {
+      "name": "category_borders",
+
+      "type": "rect",
+
+      "from": {
+        "data": "categories"
+      },
+
+      "encode": {
+        "enter": {
+          "x": { "field": "x0" },
+          "y": { "field": "y0" },
+
+          "x2": { "field": "x1" },
+          "y2": { "field": "y1" },
+
+          "fill": { "value": "transparent" },
+
+          "stroke": { "value": "#1B2A40" },
+
+          "strokeWidth": { "value": 2.5 },
+
+          "interactive": false
+        }
+      }
+    },
+
+    {
+      "name": "category_headers",
+
+      "type": "text",
+
+      "from": {
+        "data": "categories"
+      },
+
+      "encode": {
+        "enter": {
+          "x": {
+            "signal": "datum.x0 + 8"
+          },
+
+          "y": {
+            "signal": "datum.y0 + 5"
+          },
+
+          "align": {
+            "value": "left"
+          },
+
+          "baseline": {
+            "value": "top"
+          },
+
+          "fontSize": {
+            "value": 13
+          },
+
+          "fontWeight": {
+            "value": "bold"
+          },
+
+          "fill": {
+            "value": "#1B2A40"
+          },
+
+          "limit": {
+            "signal": "datum.x1 - datum.x0 - 12"
+          },
+
+          "text": {
+            "field": "group"
+          }
+        }
+      }
+    },
+
+    {
+      "name": "leaf_titles",
+
+      "type": "text",
+
+      "from": {
+        "data": "labels"
+      },
+
+      "encode": {
+        "enter": {
+          "x": {
+            "signal": "(datum.x0 + datum.x1) / 2"
+          },
+
+          "y": {
+            "signal": "(datum.y0 + datum.y1) / 2 - 7"
+          },
+
+          "align": {
+            "value": "center"
+          },
+
+          "baseline": {
+            "value": "middle"
+          },
+
+          "fontSize": {
+            "value": 11
+          },
+
+          "fontWeight": {
+            "value": 600
+          },
+
+          "limit": {
+            "signal": "datum.x1 - datum.x0 - 10"
+          },
+
+          "fill": [
+            {
+              "test": "datum.pct >= 10",
+              "value": "white"
+            },
+
+            {
+              "value": "#222"
+            }
+          ],
+
+          "text": {
+            "field": "group"
+          }
+        }
+      }
+    },
+
+    {
+      "name": "leaf_percentages",
+
+      "type": "text",
+
+      "from": {
+        "data": "labels"
+      },
+
+      "encode": {
+        "enter": {
+          "x": {
+            "signal": "(datum.x0 + datum.x1) / 2"
+          },
+
+          "y": {
+            "signal": "(datum.y0 + datum.y1) / 2 + 10"
+          },
+
+          "align": {
+            "value": "center"
+          },
+
+          "baseline": {
+            "value": "middle"
+          },
+
+          "fontSize": {
+            "value": 10
+          },
+
+          "fill": [
+            {
+              "test": "datum.pct >= 10",
+              "value": "rgba(255,255,255,0.88)"
+            },
+
+            {
+              "value": "#555"
+            }
+          ],
+
+          "text": {
+            "signal": "format(datum.pct, '.1f') + '%'"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": 1000,
+  "height": 400,
+
+  "params": [
+    {
+      "name": "zoom",
+      "value": 150,
+      "bind": {
+        "input": "range",
+        "min": 100,
+        "max": 1500,
+        "step": 10,
+        "name": "Zoom (Scale): "
+      }
+    },
+    {
+      "name": "centerLon",
+      "value": 0,
+      "bind": {
+        "input": "range",
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "name": "Center Longitude: "
+      }
+    },
+    {
+      "name": "centerLat",
+      "value": 0,
+      "bind": {
+        "input": "range",
+        "min": -90,
+        "max": 90,
+        "step": 1,
+        "name": "Center Latitude: "
+      }
+    }
+  ],
+
+  "projection": {
+    "type": "equalEarth",
+    "scale": {
+      "expr": "zoom"
+    },
+    "center": {
+      "expr": "[centerLon, centerLat]"
+    }
+  },
+
+  "layer": [
+
+    {
+      "data": {
+        "sphere": true
+      },
+
+      "mark": {
+        "type": "geoshape",
+        "fill": "#d4e6f1",
+        "stroke": null
+      }
+    },
+
+    {
+
+      "data": {
+        "url": "https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/map/ne_110m%20(1).topojson",
+        "format": {
+          "type": "topojson",
+          "feature": "ne_110m_admin_0_countries"
+        }
+      },
+
+      "mark": {
+        "type": "geoshape",
+        "fill": "#ece8e1",
+        "stroke": "white",
+        "strokeWidth": 0.4
+      }
+    },
+
+
+      "data": {
+        "url": "https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/data/consumer-price-index.csv"
+      },
+
+      "transform": [
+
+        {
+          "filter": "toNumber(datum.Year) == 2023"
+        },
+
+        {
+          "lookup": "Code",
+
+          "from": {
+            "data": {
+              "url": "https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/map/ne_110m%20(1).topojson",
+              "format": {
+                "type": "topojson",
+                "feature": "ne_110m_admin_0_countries"
+              }
+            },
+
+            "key": "properties.ISO_A3"
+          },
+
+          "as": "geo"
+        },
+
+        {
+          "filter": "isValid(datum.geo)"
+        },
+
+        {
+          "filter": "isValid(datum['Consumer price index (2010 = 100)'])"
+        },
+        {
+  "calculate": "log(datum['Consumer price index (2010 = 100)'])",
+  "as": "logCPI"
+}
+      ],
+
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "strokeWidth": 0.4
+      },
+
+      "encoding": {
+
+        "shape": {
+          "field": "geo",
+          "type": "geojson"
+        },
+
+        "color": {
+          "field": "logCPI",
+          "type": "quantitative",
+
+          "title": "CPI Index",
+
+          "scale": {
+            "scheme": "yelloworangebrown"
+          },
+
+          "legend": {
+            "orient": "bottom",
+            "gradientLength": 140
+          }
+        },
+
+        "tooltip": [
+
+          {
+            "field": "Entity",
+            "title": "Country"
+          },
+
+          {
+            "field": "Year",
+            "title": "Year"
+          },
+
+          {
+            "field": "logCPI",
+            "title": "CPI (2010=100)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+
+    {
+
+      "data": {
+        "graticule": true
+      },
+
+      "mark": {
+        "type": "geoshape",
+        "fill": null,
+        "stroke": "rgba(255,255,255,0.4)",
+        "strokeWidth": 0.5
+      }
+    },
+
+    {
+
+      "data": {
+        "url": "https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/map/ne_110m%20(1).topojson",
+
+        "format": {
+          "type": "topojson",
+          "feature": "ne_110m_admin_0_countries"
+        }
+      },
+
+      "transform": [
+        {
+          "filter": "datum.properties.ISO_A3 == 'MYS'"
+        }
+      ],
+
+      "mark": {
+        "type": "geoshape",
+        "fill": null,
+        "stroke": "#000000",
+        "strokeWidth": 1.2
+      }
+    }
+  ]
+}

@@ -1,0 +1,382 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "params": [
+    {
+      "name": "year_slider",
+      "value": 2024,
+      "bind": {
+        "input": "range",
+        "min": 2010,
+        "max": 2024,
+        "step": 1,
+        "name": "Select Year: "
+      }
+    }
+  ],
+  "vconcat": [
+    {
+      "title": "CPI Choropleth Map (Log Scaled)",
+      "width": 850,
+      "height": 240,
+      "projection": {
+        "type": "mercator"
+      },
+      "data": {
+        "url": "https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/data/cpi_2d_state.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "date": "date",
+            "index": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.division === 'overall'"
+        },
+        {
+          "filter": "year(datum.date) == year_slider"
+        },
+        {
+          "filter": "month(datum.date) == 0"
+        },
+        {
+          "calculate": "log(datum.index)",
+          "as": "logCPI"
+        },
+        {
+          "lookup": "state",
+          "from": {
+            "data": {
+              "url": "https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/map/my%20(2).topojson",
+              "format": {
+                "type": "topojson",
+                "feature": "my"
+              }
+            },
+            "key": "properties.name"
+          },
+          "as": "geo"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "shape": {
+          "field": "geo",
+          "type": "geojson"
+        },
+        "color": {
+          "field": "logCPI",
+          "type": "quantitative",
+          "title": "Log(CPI)"
+        },
+        "tooltip": [
+          {"field": "state", "type": "nominal", "title": "State"},
+          {"field": "index", "type": "quantitative", "title": "Raw CPI Value", "format": ".1f"},
+          {"field": "logCPI", "type": "quantitative", "title": "Logged CPI Value", "format": ".2f"},
+          {"field": "date", "type": "temporal", "title": "Date", "format": "%B %Y"}
+        ]
+      }
+    },
+    {
+      "hconcat": [
+        {
+          "title": "State Ranking by CPI",
+          "width": 400,
+          "height": 260,
+          "data": {
+            "url": "https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/data/cpi_2d_state.csv",
+            "format": {
+              "type": "csv",
+              "parse": {
+                "date": "date",
+                "index": "number"
+              }
+            }
+          },
+          "transform": [
+            {
+              "filter": "datum.division === 'overall'"
+            },
+            {
+              "filter": "year(datum.date) == year_slider"
+            },
+            {
+              "filter": "month(datum.date) == 0"
+            }
+          ],
+          "layer": [
+            {
+              "mark": {
+                "type": "bar",
+                "cornerRadiusEnd": 3
+              },
+              "encoding": {
+                "x": {
+                  "field": "index",
+                  "type": "quantitative",
+                  "title": "CPI Index",
+                  "scale": {
+                    "zero": false
+                  }
+                },
+                "y": {
+                  "field": "state",
+                  "type": "nominal",
+                  "sort": {
+                    "field": "index",
+                    "order": "descending"
+                  },
+                  "title": null,
+                  "axis": {
+                    "labelLimit": 160
+                  }
+                },
+                "color": {
+                  "field": "index",
+                  "type": "quantitative",
+                  "legend": null
+                },
+                "opacity": {
+                  "condition": {
+                    "param": "barSel",
+                    "value": 1
+                  },
+                  "value": 0.35
+                },
+                "tooltip": [
+                  {
+                    "field": "state",
+                    "type": "nominal",
+                    "title": "State"
+                  },
+                  {
+                    "field": "index",
+                    "type": "quantitative",
+                    "title": "CPI Index",
+                    "format": ".1f"
+                  }
+                ]
+              },
+              "params": [
+                {
+                  "name": "barSel",
+                  "select": {
+                    "type": "point",
+                    "fields": [
+                      "state"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "data": {
+                "values": [
+                  {
+                    "state": "W.P. Kuala Lumpur",
+                    "x": 137,
+                    "lbl": "▲ Highest"
+                  }
+                ]
+              },
+              "mark": {
+                "type": "text",
+                "align": "left",
+                "dx": 4,
+                "fontSize": 9,
+                "fontWeight": 700,
+                "color": "#C0392B"
+              },
+              "encoding": {
+                "y": {
+                  "field": "state",
+                  "type": "nominal"
+                },
+                "x": {
+                  "field": "x",
+                  "type": "quantitative"
+                },
+                "text": {
+                  "field": "lbl",
+                  "type": "nominal"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "title": "Historical CPI Trend — All States (Selected Year Highlighted)",
+          "width": 450,
+          "height": 260,
+          "data": {
+            "url": "https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/data/cpi_2d_state.csv",
+            "format": {
+              "type": "csv",
+              "parse": {
+                "date": "date",
+                "index": "number"
+              }
+            }
+          },
+          "transform": [
+            {
+              "filter": "datum.division === 'overall'"
+            },
+            {
+              "filter": "month(datum.date) == 0"
+            }
+          ],
+          "layer": [
+            {
+              "description": "State trend lines — click legend to isolate",
+              "params": [
+                {
+                  "name": "timelinePick",
+                  "select": {
+                    "type": "point",
+                    "fields": [
+                      "state"
+                    ],
+                    "bind": "legend"
+                  }
+                }
+              ],
+              "mark": {
+                "type": "line",
+                "strokeWidth": 1.8,
+                "interpolate": "monotone"
+              },
+              "encoding": {
+                "x": {
+                  "field": "date",
+                  "type": "temporal",
+                  "title": "Year",
+                  "axis": {
+                    "format": "%Y"
+                  }
+                },
+                "y": {
+                  "field": "index",
+                  "type": "quantitative",
+                  "title": "CPI Index",
+                  "scale": {
+                    "zero": false
+                  }
+                },
+                "color": {
+                  "field": "state",
+                  "type": "nominal",
+                  "legend": {
+                    "columns": 4,
+                    "orient": "bottom",
+                    "title": null
+                  }
+                },
+                "opacity": {
+                  "condition": {
+                    "param": "timelinePick",
+                    "value": 1
+                  },
+                  "value": 0.1
+                },
+                "strokeWidth": {
+                  "condition": {
+                    "param": "timelinePick",
+                    "value": 2.5
+                  },
+                  "value": 0.8
+                },
+                "tooltip": [
+                  {
+                    "field": "state",
+                    "type": "nominal",
+                    "title": "State"
+                  },
+                  {
+                    "field": "date",
+                    "type": "temporal",
+                    "title": "Date",
+                    "timeUnit": "year"
+                  },
+                  {
+                    "field": "index",
+                    "type": "quantitative",
+                    "title": "CPI Index",
+                    "format": ".1f"
+                  }
+                ]
+              }
+            },
+            {
+              "description": "Dashed vertical rule tracking the selected slider year",
+              "transform": [
+                {
+                  "calculate": "datetime(year_slider, 0, 1)",
+                  "as": "selected_year_date"
+                }
+              ],
+              "mark": {
+                "type": "rule",
+                "color": "#1B2A40",
+                "strokeWidth": 2,
+                "strokeDash": [
+                  5,
+                  4
+                ]
+              },
+              "encoding": {
+                "x": {
+                  "field": "selected_year_date",
+                  "type": "temporal"
+                }
+              }
+            },
+            {
+              "description": "Year label on the vertical rule",
+              "transform": [
+                {
+                  "calculate": "datetime(year_slider, 0, 1)",
+                  "as": "selected_year_date"
+                },
+                {
+                  "calculate": "toString(year_slider)",
+                  "as": "year_label_str"
+                }
+              ],
+              "mark": {
+                "type": "text",
+                "align": "left",
+                "dx": 5,
+                "dy": -80,
+                "fontSize": 10,
+                "fontWeight": 700,
+                "color": "#1B2A40"
+              },
+              "encoding": {
+                "x": {
+                  "field": "selected_year_date",
+                  "type": "temporal"
+                },
+                "text": {
+                  "field": "year_label_str",
+                  "type": "nominal"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "resolve": {
+    "scale": {
+      "color": "independent"
+    }
+  }
+}

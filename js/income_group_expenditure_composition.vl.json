@@ -1,0 +1,316 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 450,
+  "height": 450,
+  "config": {
+    "view": {"stroke": "transparent"}
+  },
+  "params": [
+    {
+      "name": "StrataSelect",
+      "value": null,
+      "bind": {
+        "input": "select",
+        "options": [
+          null,
+          "Low Income (<RM4k)",
+          "Middle Income (RM4k-RM10k)",
+          "High Income (>RM10k)"
+        ],
+        "labels": [
+          "Show All Tiers",
+          "Low Income Only",
+          "Middle Income Only",
+          "High Income Only"
+        ],
+        "name": "View Income Class: "
+      }
+    }
+  ],
+  "data":{
+    "url":"https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/data/income_group_compisition.csv"
+  },
+  "datasets": {
+    "grid": [
+      {"level": 10, "order": 0}, {"level": 10, "order": 1}, {"level": 10, "order": 2}, {"level": 10, "order": 3}, {"level": 10, "order": 4}, {"level": 10, "order": 5},
+      {"level": 20, "order": 0}, {"level": 20, "order": 1}, {"level": 20, "order": 2}, {"level": 20, "order": 3}, {"level": 20, "order": 4}, {"level": 20, "order": 5},
+      {"level": 30, "order": 0}, {"level": 30, "order": 1}, {"level": 30, "order": 2}, {"level": 30, "order": 3}, {"level": 30, "order": 4}, {"level": 30, "order": 5},
+      {"level": 40, "order": 0}, {"level": 40, "order": 1}, {"level": 40, "order": 2}, {"level": 40, "order": 3}, {"level": 40, "order": 4}, {"level": 40, "order": 5},
+      {"level": 50, "order": 0}, {"level": 50, "order": 1}, {"level": 50, "order": 2}, {"level": 50, "order": 3}, {"level": 50, "order": 4}, {"level": 50, "order": 5}
+    ],
+    "axisLabels": [
+      {"group": "Food & Dining", "order": 0},
+      {"group": "Shelter & Home", "order": 1},
+      {"group": "Mobility", "order": 2},
+      {"group": "Lifestyle & Leisure", "order": 3},
+      {"group": "Health, Edu & Finance", "order": 4}
+    ]
+  },
+  "encoding": {
+    "x": {
+      "type": "quantitative",
+      "scale": {"domain": [0, 50]},
+      "axis": null
+    },
+    "y": {
+      "type": "quantitative",
+      "scale": {"domain": [0, 50]},
+      "axis": null
+    }
+  },
+  "layer": [
+    {
+      "data": {"name": "grid"},
+      "transform": [
+        {"calculate": "1.57079632679 - datum.order * 1.25663706144", "as": "angle"},
+        {"calculate": "25 + (datum.level * 0.35) * cos(datum.angle)", "as": "x"},
+        {"calculate": "25 - (datum.level * 0.35) * sin(datum.angle)", "as": "y"}
+      ],
+      "mark": {
+        "type": "line",
+        "interpolate": "linear-closed",
+        "stroke": "#e2e2e2",
+        "strokeWidth": 1,
+        "fill": null
+      },
+      "encoding": {
+        "x": {"field": "x", "type": "quantitative"},
+        "y": {"field": "y", "type": "quantitative"},
+        "order": {"field": "order", "type": "quantitative"},
+        "detail": {"field": "level"}
+      }
+    },
+    {
+      "data": {"name": "grid"},
+      "transform": [
+        {"filter": "datum.order == 0"},
+        {"calculate": "25 + (datum.level * 0.35) * cos(1.57079632679)", "as": "x"},
+        {"calculate": "25 - (datum.level * 0.35) * sin(1.57079632679)", "as": "y"},
+        {"calculate": "datum.level + '%'", "as": "txt"}
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 9,
+        "fill": "#999999",
+        "align": "center",
+        "baseline": "middle",
+        "dy": 9
+      },
+      "encoding": {
+        "x": {"field": "x", "type": "quantitative"},
+        "y": {"field": "y", "type": "quantitative"},
+        "text": {"field": "txt", "type": "nominal"}
+      }
+    },
+    {
+      "data": {"name": "axisLabels"},
+      "transform": [
+        {"calculate": "1.57079632679 - datum.order * 1.25663706144", "as": "angle"},
+        {"calculate": "25", "as": "x1"},
+        {"calculate": "25", "as": "y1"},
+        {"calculate": "25 + 17.5 * cos(datum.angle)", "as": "x2"},
+        {"calculate": "25 - 17.5 * sin(datum.angle)", "as": "y2"}
+      ],
+      "mark": {
+        "type": "rule",
+        "stroke": "#cccccc",
+        "strokeWidth": 1,
+        "strokeDash": [3, 3]
+      },
+      "encoding": {
+        "x": {"field": "x1", "type": "quantitative"},
+        "y": {"field": "y1", "type": "quantitative"},
+        "x2": {"field": "x2", "type": "quantitative"},
+        "y2": {"field": "y2", "type": "quantitative"}
+      }
+    },
+    {
+      "data": {"name": "axisLabels"},
+      "transform": [
+        {"calculate": "1.57079632679 - datum.order * 1.25663706144", "as": "angle"},
+        {"calculate": "25 + 21 * cos(datum.angle)", "as": "x"},
+        {"calculate": "25 - 21 * sin(datum.angle)", "as": "y"}
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {"field": "x", "type": "quantitative"},
+        "y": {"field": "y", "type": "quantitative"},
+        "text": {"field": "group", "type": "nominal"},
+        "align": {
+          "condition": [
+            {"test": "datum.order == 0", "value": "center"},
+            {"test": "datum.order == 1 || datum.order == 2", "value": "left"}
+          ],
+          "value": "right"
+        },
+        "baseline": {
+          "condition": [
+            {"test": "datum.order == 0", "value": "bottom"}
+          ],
+          "value": "middle"
+        }
+      }
+    },
+    {
+        "data":{
+    "url":"https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/data/income_group_compisition.csv"
+  },
+      "transform": [
+        {"filter": "!StrataSelect || datum.strata == StrataSelect"},
+        {"calculate": "1.57079632679 - datum.order * 1.25663706144", "as": "angle"},
+        {"calculate": "25 + (datum.value * 0.35) * cos(datum.angle)", "as": "x"},
+        {"calculate": "25 - (datum.value * 0.35) * sin(datum.angle)", "as": "y"}
+      ],
+      "mark": {
+        "type": "line",
+        "interpolate": "linear-closed",
+        "filled": true,
+        "strokeWidth": 0,
+        "opacity": 0.2
+      },
+      "encoding": {
+        "x": {"field": "x", "type": "quantitative"},
+        "y": {"field": "y", "type": "quantitative"},
+        "order": {"field": "order", "type": "quantitative"},
+        "color": {
+          "field": "strata",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Low Income (<RM4k)",
+              "Middle Income (RM4k-RM10k)",
+              "High Income (>RM10k)"
+            ],
+            "range": [
+              "#E66101",
+              "#5E3C99",
+              "#008837"
+            ]
+          }
+        },
+        "detail": {
+          "field": "strata",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+        "data":{
+    "url":"https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/data/income_group_compisition.csv"
+  },
+      "transform": [
+        {"filter": "!StrataSelect || datum.strata == StrataSelect"},
+        {"calculate": "1.57079632679 - datum.order * 1.25663706144", "as": "angle"},
+        {"calculate": "25 + (datum.value * 0.35) * cos(datum.angle)", "as": "x"},
+        {"calculate": "25 - (datum.value * 0.35) * sin(datum.angle)", "as": "y"}
+      ],
+      "mark": {
+        "type": "line",
+        "interpolate": "linear-closed",
+        "strokeWidth": 2.2
+      },
+      "encoding": {
+        "x": {"field": "x", "type": "quantitative"},
+        "y": {"field": "y", "type": "quantitative"},
+        "order": {"field": "order", "type": "quantitative"},
+        "color": {
+          "field": "strata",
+          "type": "nominal",
+          "title": "Income Class",
+          "scale": {
+            "domain": [
+              "Low Income (<RM4k)",
+              "Middle Income (RM4k-RM10k)",
+              "High Income (>RM10k)"
+            ],
+            "range": [
+              "#E66101",
+              "#5E3C99",
+              "#008837"
+            ]
+          }
+        },
+        "detail": {
+          "field": "strata",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+        "data":{
+    "url":"https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/data/income_group_compisition.csv"
+  },
+      "transform": [
+        {"filter": "!StrataSelect || datum.strata == StrataSelect"},
+        {"calculate": "1.57079632679 - datum.order * 1.25663706144", "as": "angle"},
+        {"calculate": "25 + (datum.value * 0.35) * cos(datum.angle)", "as": "x"},
+        {"calculate": "25 - (datum.value * 0.35) * sin(datum.angle)", "as": "y"}
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 60
+      },
+      "encoding": {
+        "x": {"field": "x", "type": "quantitative"},
+        "y": {"field": "y", "type": "quantitative"},
+        "color": {
+          "field": "strata",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Low Income (<RM4k)",
+              "Middle Income (RM4k-RM10k)",
+              "High Income (>RM10k)"
+            ],
+            "range": [
+              "#E66101",
+              "#5E3C99",
+              "#008837"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "direction": "horizontal"
+          }
+        },
+        "tooltip": [
+          {"field": "strata", "type": "nominal", "title": "Income Class"},
+          {"field": "group", "type": "nominal", "title": "Category"},
+          {"field": "value", "type": "quantitative", "title": "Share of Expense", "format": ".1f"},
+          {"field": "rm_value", "type": "quantitative", "title": "Value Spent", "format": ",.2f"}
+        ]
+      }
+    },
+
+    {
+      "data": {
+        "values": [
+          {"x": 30, "y": 38.2, "text": "Low income households allocate a larger proportion"},
+          {"x": 30, "y": 36.4, "text": "to essentials, i.e. Food & Shelter, leaving little room"},
+          {"x": 30, "y": 34.6, "text": "for discretionary spending. High income households"},
+          {"x": 30, "y": 32.8, "text": "direct more toward quality of life: Health, Education,"},
+          {"x": 30, "y": 31.0, "text": "Finance & Leisure."}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "fontSize": 9.5,
+        "fontStyle": "italic",
+        "fill": "#666666",
+        "align": "left",
+        "baseline": "top",
+        "clip": false
+      },
+      "encoding": {
+        "x": {"field": "x", "type": "quantitative"},
+        "y": {"field": "y", "type": "quantitative"},
+        "text": {"field": "text", "type": "nominal"}
+      }
+    }
+  ]
+}

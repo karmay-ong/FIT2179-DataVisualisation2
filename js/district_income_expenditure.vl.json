@@ -1,0 +1,144 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Bubble plot of District Income vs Expenditure grouped and filtered by Macro-Regions.",
+  "width": 850,
+  "height": 500,
+  "params": [
+    {
+      "name": "RegionSelect",
+      "value": null,
+      "bind": {
+        "input": "select",
+        "options": [null, "Central", "Northern", "Southern", "East Coast", "East Malaysia"],
+        "labels": ["Show All Regions", "Central Region", "Northern Region", "Southern Region", "East Coast", "East Malaysia"],
+        "name": "Filter by Region: "
+      }
+    },
+        {
+    "name": "StateSelect",
+
+    "value": null,
+
+    "bind": {
+        "input": "select",
+
+        "options": [
+        null,
+        "Johor",
+        "Kedah",
+        "Kelantan",
+        "Melaka",
+        "Negeri Sembilan",
+        "Pahang",
+        "Perak",
+        "Perlis",
+        "Pulau Pinang",
+        "Sabah",
+        "Sarawak",
+        "Selangor",
+        "Terengganu",
+        "W.P. Kuala Lumpur",
+        "W.P. Labuan",
+        "W.P. Putrajaya"
+        ],
+
+        "labels": [
+        "All States",
+        "Johor",
+        "Kedah",
+        "Kelantan",
+        "Melaka",
+        "Negeri Sembilan",
+        "Pahang",
+        "Perak",
+        "Perlis",
+        "Pulau Pinang",
+        "Sabah",
+        "Sarawak",
+        "Selangor",
+        "Terengganu",
+        "W.P. Kuala Lumpur",
+        "W.P. Labuan",
+        "W.P. Putrajaya"
+        ],
+
+        "name": "Filter by State: "
+    }
+    }
+  ],
+  "data": {
+    "url": "https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/data/population_district.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.date == '2022-01-01' && datum.sex == 'both' && datum.age == 'overall' && datum.ethnicity == 'overall'"
+    },
+    {
+      "lookup": "district",
+      "from": {
+        "data": {
+          "url": "https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/data/hies_district.csv"
+        },
+        "key": "district",
+        "fields": ["income_mean", "income_median", "expenditure_mean"]
+      }
+    },
+    {
+      "calculate": "datum.state == 'Selangor' || datum.state == 'W.P. Kuala Lumpur' || datum.state == 'W.P. Putrajaya' ? 'Central' : datum.state == 'Perlis' || datum.state == 'Kedah' || datum.state == 'Pulau Pinang' || datum.state == 'Perak' ? 'Northern' : datum.state == 'Negeri Sembilan' || datum.state == 'Melaka' || datum.state == 'Johor' ? 'Southern' : datum.state == 'Kelantan' || datum.state == 'Terengganu' || datum.state == 'Pahang' ? 'East Coast' : 'East Malaysia'",
+      "as": "Region"
+    },
+    {
+      "filter": "RegionSelect === null || datum.Region == RegionSelect"
+    },
+{
+  "filter": "StateSelect === null || datum.state == StateSelect"
+}
+
+  ],
+  "mark": {
+    "type": "circle",
+    "opacity": 0.8,
+    "stroke": "#222",
+    "strokeWidth": 0.7
+  },
+  "encoding": {
+    "x": {
+      "field": "income_mean",
+      "type": "quantitative",
+      "title": "Mean Monthly Income (RM)",
+      "axis": {"grid": true, "format": ",d"}
+    },
+    "y": {
+      "field": "expenditure_mean",
+      "type": "quantitative",
+      "title": "Mean Monthly Expenditure (RM)",
+      "axis": {"grid": true, "format": ",d"}
+    },
+    "color": {
+      "field": "Region",
+      "type": "nominal",
+      "title": "Socioeconomic Region",
+      "scale": {
+        "domain": ["Central", "Northern", "Southern", "East Coast", "East Malaysia"],
+        "range": ["#e63946", "#2a9d8f", "#f4a261", "#457b9d", "#9b5de5"]
+      }
+    },
+    "size": {
+      "field": "population",
+      "type": "quantitative",
+      "title": "District Population ('000s)",
+      "scale": {
+        "range": [40, 1000]
+      }
+    },
+    "tooltip": [
+      {"field": "district", "type": "nominal", "title": "District"},
+      {"field": "state", "type": "nominal", "title": "State"},
+      {"field": "Region", "type": "nominal", "title": "Macro Region"},
+      {"field": "income_mean", "type": "quantitative", "title": "Mean Income", "format": ",.0f"},
+      {"field": "income_median", "type": "quantitative", "title": "Median Income", "format": ",.0f"},
+      {"field": "expenditure_mean", "type": "quantitative", "title": "Mean Expenditure", "format": ",.0f"},
+      {"field": "population", "type": "quantitative", "title": "Population ('000s)", "format": ",.1f"}
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 500,
+  "height": 600,
+  "spacing": 80,
+  "data": {
+    "url":"https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/data/price_2015_2025.csv"
+  },
+  "facet": {
+    "row": {
+      "field": "Year",
+      "type": "nominal",
+      "header": {
+        "labelFontSize": 18,
+        "labelFontWeight": "bold",
+        "labelPadding": 15
+      }
+    }
+  },
+  "spec": {
+    "layer": [
+      {
+        "mark": {
+          "type": "arc",
+          "innerRadius": 78,
+          "outerRadius": 105,
+          "stroke": "#fff",
+          "strokeWidth": 2
+        },
+        "encoding": {
+          "theta": {
+            "field": "Value",
+            "type": "quantitative",
+            "stack": true
+          },
+          "color": {
+            "field": "Segment",
+            "type": "nominal",
+            "scale": {
+              "domain": ["Base Cost", "Future Gap", "Inflation Amount"],
+              "range": ["#2c7da0", "#f0f0f0", "#e63946"]
+            },
+            "legend": null
+          },
+          "tooltip": [
+            {"field": "Segment", "type": "nominal"},
+            {"field": "Value", "type": "quantitative", "title": "Amount (RM)", "format": ".2f"}
+          ]
+        }
+      },
+      {
+        "mark": {
+          "type": "text",
+          "radius": 0,
+          "dy": -15,
+          "fontSize": 20,
+          "fontWeight": "bold",
+          "fill": "#222"
+        },
+        "encoding": {
+          "text": {
+            "condition": {
+              "test": "datum.Year == '2015'",
+              "value": "RM 100.00"
+            },
+            "value": "RM 119.07"
+          }
+        }
+      },
+      {
+        "mark": {
+          "type": "text",
+          "radius": 0,
+          "dy": 10,
+          "fontSize": 12,
+          "fontWeight": "600",
+          "fill": "#555"
+        },
+        "encoding": {
+          "text": {
+            "condition": {
+              "test": "datum.Year == '2015'",
+              "value": "Original Price"
+            },
+            "value": "Inflated Price"
+          }
+        }
+      },
+      {
+        "mark": {
+          "type": "text",
+          "radius": 0,
+          "dy": 28,
+          "fontSize": 11,
+          "fontStyle": "italic",
+          "fill": "#888"
+        },
+        "encoding": {
+          "text": {
+            "condition": {
+              "test": "datum.Year == '2015'",
+              "value": "Baseline Item"
+            },
+            "value": "(+RM 19.07)"
+          }
+        }
+      }
+    ]
+  },
+  "config": {
+    "view": {"stroke": null}
+  }
+}
