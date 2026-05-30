@@ -1,0 +1,18 @@
+id,parent,group,pct,rm
+root,,Root,0,0
+essential,root,Core Necessities,0,0
+lifestyle,root,Lifestyle & Leisure,0,0
+financial,root,Financial & Wellness,0,0
+housing,essential,"Housing, Water, Electricity & Fuels",23.5,1308
+food,essential,"Food & Non-Alcoholic Beverages",15.7,874
+transport,essential,"Transport",11.0,612
+restaurant,lifestyle,"Restaurants & Accommodation",17.0,946
+recreation,lifestyle,"Recreation & Culture",5.3,295
+communications,lifestyle,"Communications",4.2,234
+clothing,lifestyle,"Clothing & Footwear",2.6,145
+alcohol,lifestyle,"Alcoholic Beverages & Tobacco",0.5,28
+insurance,financial,"Insurance & Financial Services",7.9,440
+health,financial,"Health",4.5,251
+education,financial,"Education",3.8,212
+furnishing,essential,"Furnishings & Household Equipment",2.5,139
+misc,financial,"Misc. Goods & Services",1.5,84

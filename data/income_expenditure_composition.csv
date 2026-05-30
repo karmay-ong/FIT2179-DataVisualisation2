@@ -1,0 +1,16 @@
+group,order,strata,value,rm_value
+Food & Dining,0,Low Income (<RM4k),39.1,1173.0
+Shelter & Home,1,Low Income (<RM4k),31.0,930.0
+Mobility,2,Low Income (<RM4k),8.1,243.0
+Lifestyle & Leisure,3,Low Income (<RM4k),16.5,495.0
+"Health, Edu & Finance",4,Low Income (<RM4k),5.3,159.0
+Food & Dining,0,Middle Income (RM4k-RM10k),35.1,2457.0
+Shelter & Home,1,Middle Income (RM4k-RM10k),27.6,1932.0
+Mobility,2,Middle Income (RM4k-RM10k),10.5,735.0
+Lifestyle & Leisure,3,Middle Income (RM4k-RM10k),19.3,1351.0
+"Health, Edu & Finance",4,Middle Income (RM4k-RM10k),7.5,525.0
+Food & Dining,0,High Income (>RM10k),29.1,4801.5
+Shelter & Home,1,High Income (>RM10k),28.1,4636.5
+Mobility,2,High Income (>RM10k),11.8,1947.0
+Lifestyle & Leisure,3,High Income (>RM10k),22.1,3646.5
+"Health, Edu & Finance",4,High Income (>RM10k),8.9,1468.5
