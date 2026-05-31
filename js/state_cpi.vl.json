@@ -75,7 +75,10 @@
             "color": {
               "field": "logCPI",
               "type": "quantitative",
-              "title": "Log(CPI)"
+              "title": "Log(CPI)",
+              "scale": {
+                    "scheme": "blues"
+                }
             },
             "tooltip": [
               {"field": "state", "type": "nominal", "title": "State"},
@@ -168,7 +171,10 @@
                 "color": {
                   "field": "index",
                   "type": "quantitative",
-                  "legend": null
+                  "legend": null,
+                  "scale": {
+                        "scheme": "blues"
+                    }
                 },
                 "opacity": {
                   "condition": {
