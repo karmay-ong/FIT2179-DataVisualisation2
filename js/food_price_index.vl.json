@@ -44,77 +44,108 @@
       "filter": "datum.dp >= toDate('2010-01-01')"
     }
   ],
-  "params": [
+  "layer": [
     {
-      "name": "catBind",
-      "select": {
-        "type": "point",
-        "fields": ["label"]
+      "params": [
+        {
+          "name": "catBind",
+          "select": {
+            "type": "point",
+            "fields": ["label"]
+          },
+          "bind": "legend"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2,
+        "interpolate": "monotone",
+        "point": false
       },
-      "bind": "legend"
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "title": "Month",
+          "axis": {
+            "format": "%b %Y"
+          }
+        },
+        "y": {
+          "field": "index",
+          "type": "quantitative",
+          "title": "CPI Index (2010 = 100)"
+        },
+        "color": {
+          "field": "label",
+          "type": "nominal",
+          "scale": {
+            "scheme": "tableau20"
+          },
+          "legend": {
+            "title": "Category (Click to highlight)",
+            "orient": "right",
+            "columns": 1
+          }
+        },
+        "opacity": {
+          "condition": {
+            "param": "catBind",
+            "empty": true,
+            "value": 1
+          },
+          "value": 0.15
+        },
+        "strokeWidth": {
+          "condition": {
+            "param": "catBind",
+            "value": 2.5
+          },
+          "value": 0.8
+        },
+        "tooltip": [
+          {
+            "field": "label",
+            "title": "Category"
+          },
+          {
+            "field": "date",
+            "title": "Date"
+          },
+          {
+            "field": "index",
+            "title": "Index",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [{}]
+      },
+      "mark": {
+        "type": "text",
+        "fontSize": 10,
+        "fontStyle": "italic",
+        "fill": "#666666",
+        "align": "right",
+        "baseline": "bottom"
+      },
+      "encoding": {
+        "x": {
+          "value": 830
+        },
+        "y": {
+          "value": 250
+        },
+        "text": {
+          "value": [
+            "Food and Alcohol & Tobacco prices have been rising rapidly,",
+            "while Communications and Clothing are progressing steadily."
+          ]
+        }
+      }
     }
-  ],
-  "mark": {
-    "type": "line",
-    "strokeWidth": 2,
-    "interpolate": "monotone",
-    "point": false
-  },
-  "encoding": {
-    "x": {
-      "field": "date",
-      "type": "temporal",
-      "title": "Month",
-      "axis": {
-        "format": "%b %Y"
-      }
-    },
-    "y": {
-      "field": "index",
-      "type": "quantitative",
-      "title": "CPI Index (2010 = 100)"
-    },
-    "color": {
-      "field": "label",
-      "type": "nominal",
-      "scale": {
-        "scheme": "tableau20"
-      },
-      "legend": {
-        "title": "Category (Click to highlight)",
-        "orient": "right",
-        "columns": 1
-      }
-    },
-    "opacity": {
-      "condition": {
-        "param": "catBind",
-        "empty": true,
-        "value": 1
-      },
-      "value": 0.15
-    },
-    "strokeWidth": {
-      "condition": {
-        "param": "catBind",
-        "value": 2.5
-      },
-      "value": 0.8
-    },
-    "tooltip": [
-      {
-        "field": "label",
-        "title": "Category"
-      },
-      {
-        "field": "date",
-        "title": "Date"
-      },
-      {
-        "field": "index",
-        "title": "Index",
-        "format": ".1f"
-      }
-    ]
-  }
+  ]
 }

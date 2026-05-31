@@ -95,50 +95,101 @@
 }
 
   ],
-  "mark": {
-    "type": "circle",
-    "opacity": 0.8,
-    "stroke": "#222",
-    "strokeWidth": 0.7
-  },
-  "encoding": {
-    "x": {
-      "field": "income_mean",
-      "type": "quantitative",
-      "title": "Mean Monthly Income (RM)",
-      "axis": {"grid": true, "format": ",d"}
+  "layer": [{
+    "mark": {
+        "type": "circle",
+        "opacity": 0.8,
+        "stroke": "#222",
+        "strokeWidth": 0.7
     },
-    "y": {
-      "field": "expenditure_mean",
-      "type": "quantitative",
-      "title": "Mean Monthly Expenditure (RM)",
-      "axis": {"grid": true, "format": ",d"}
+    "encoding": {
+        "x": {
+        "field": "income_mean",
+        "type": "quantitative",
+        "title": "Mean Monthly Income (RM)",
+        "axis": {"grid": true, "format": ",d"}
+        },
+        "y": {
+        "field": "expenditure_mean",
+        "type": "quantitative",
+        "title": "Mean Monthly Expenditure (RM)",
+        "axis": {"grid": true, "format": ",d"}
+        },
+        "color": {
+        "field": "Region",
+        "type": "nominal",
+        "title": "Socioeconomic Region",
+        "scale": {
+            "domain": ["Central", "Northern", "Southern", "East Coast", "East Malaysia"],
+            "range": ["#e63946", "#e56717", "#f4a261", "#1e90ff", "#9b5de5"]
+        }
+        },
+        "size": {
+        "field": "population",
+        "type": "quantitative",
+        "title": "District Population ('000s)",
+        "scale": {
+            "range": [40, 1000]
+        }
+        },
+        "tooltip": [
+        {"field": "district", "type": "nominal", "title": "District"},
+        {"field": "state", "type": "nominal", "title": "State"},
+        {"field": "Region", "type": "nominal", "title": "Macro Region"},
+        {"field": "income_mean", "type": "quantitative", "title": "Mean Income", "format": ",.0f"},
+        {"field": "expenditure_mean", "type": "quantitative", "title": "Mean Expenditure", "format": ",.0f"},
+        {"field": "population", "type": "quantitative", "title": "Population ('000s)", "format": ",.1f"}
+        ]
+    }
     },
-    "color": {
-      "field": "Region",
-      "type": "nominal",
-      "title": "Socioeconomic Region",
-      "scale": {
-        "domain": ["Central", "Northern", "Southern", "East Coast", "East Malaysia"],
-        "range": ["#e63946", "#2a9d8f", "#f4a261", "#457b9d", "#9b5de5"]
+      {
+      "data": {
+        "values": [
+          {
+            "x1": 1800, "x2": 6900, 
+            "y1": 8700, "y2": 7300
+          }
+        ]
+      },
+      "mark": {
+        "type": "rect",
+        "fill": "#f9f9f9",
+        "stroke": "#e2e8f0",
+        "strokeWidth": 1,
+        "cornerRadius": 4,
+        "opacity": 0.95
+      },
+      "encoding": {
+        "x": {"field": "x1", "type": "quantitative"},
+        "x2": {"field": "x2"},
+        "y": {"field": "y1", "type": "quantitative"},
+        "y2": {"field": "y2"}
       }
     },
-    "size": {
-      "field": "population",
-      "type": "quantitative",
-      "title": "District Population ('000s)",
-      "scale": {
-        "range": [40, 1000]
+    {
+      "data": {
+        "values": [
+          {"x": 2000, "y": 8600, "text": "Central region districts cluster at the high end of both income"},
+          {"x": 2000, "y": 8350, "text": "and spending, while East Malaysia and Northern/Southern regions"},
+          {"x": 2000, "y": 8100, "text": "mostly sit in the lower-to-mid range. Larger population districts"},
+          {"x": 2000, "y": 7850, "text": "also appear among the higher-income, higher-expenditure groups,"},
+          {"x": 2000, "y": 7600, "text": "suggesting urban areas are more financially stretched overall."}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "fontSize": 10,
+        "fontStyle": "italic",
+        "fill": "#4a5568",
+        "align": "left",
+        "baseline": "top"
+      },
+      "encoding": {
+        "x": {"field": "x", "type": "quantitative"},
+        "y": {"field": "y", "type": "quantitative"},
+        "text": {"field": "text"}
       }
-    },
-    "tooltip": [
-      {"field": "district", "type": "nominal", "title": "District"},
-      {"field": "state", "type": "nominal", "title": "State"},
-      {"field": "Region", "type": "nominal", "title": "Macro Region"},
-      {"field": "income_mean", "type": "quantitative", "title": "Mean Income", "format": ",.0f"},
-      {"field": "income_median", "type": "quantitative", "title": "Median Income", "format": ",.0f"},
-      {"field": "expenditure_mean", "type": "quantitative", "title": "Mean Expenditure", "format": ",.0f"},
-      {"field": "population", "type": "quantitative", "title": "Population ('000s)", "format": ",.1f"}
-    ]
-  }
+    }
+]
 }
+

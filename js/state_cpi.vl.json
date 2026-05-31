@@ -15,7 +15,7 @@
   ],
   "vconcat": [
     {
-      "title": "CPI Choropleth Map (Log Scaled)",
+      "title": "CPI Choropleth Map",
       "width": 850,
       "height": 240,
       "projection": {
@@ -31,57 +31,88 @@
           }
         }
       },
-      "transform": [
+      "layer": [
         {
-          "filter": "datum.division === 'overall'"
-        },
-        {
-          "filter": "year(datum.date) == year_slider"
-        },
-        {
-          "filter": "month(datum.date) == 0"
-        },
-        {
-          "calculate": "log(datum.index)",
-          "as": "logCPI"
-        },
-        {
-          "lookup": "state",
-          "from": {
-            "data": {
-              "url": "https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/map/my%20(2).topojson",
-              "format": {
-                "type": "topojson",
-                "feature": "my"
-              }
+          "transform": [
+            {
+              "filter": "datum.division === 'overall'"
             },
-            "key": "properties.name"
+            {
+              "filter": "year(datum.date) == year_slider"
+            },
+            {
+              "filter": "month(datum.date) == 0"
+            },
+            {
+              "calculate": "log(datum.index)",
+              "as": "logCPI"
+            },
+            {
+              "lookup": "state",
+              "from": {
+                "data": {
+                  "url": "https://raw.githubusercontent.com/karmay-ong/FIT2179-DataVisualisation2/refs/heads/main/map/my%20(2).topojson",
+                  "format": {
+                    "type": "topojson",
+                    "feature": "my"
+                  }
+                },
+                "key": "properties.name"
+              },
+              "as": "geo"
+            }
+          ],
+          "mark": {
+            "type": "geoshape",
+            "stroke": "white",
+            "strokeWidth": 1
           },
-          "as": "geo"
+          "encoding": {
+            "shape": {
+              "field": "geo",
+              "type": "geojson"
+            },
+            "color": {
+              "field": "logCPI",
+              "type": "quantitative",
+              "title": "Log(CPI)"
+            },
+            "tooltip": [
+              {"field": "state", "type": "nominal", "title": "State"},
+              {"field": "index", "type": "quantitative", "title": "Raw CPI Value", "format": ".1f"},
+              {"field": "logCPI", "type": "quantitative", "title": "Logged CPI Value", "format": ".2f"},
+              {"field": "date", "type": "temporal", "title": "Date", "format": "%B %Y"}
+            ]
+          }
+        },
+        {
+          "data": {
+            "values": [{}]
+          },
+          "mark": {
+            "type": "text",
+            "fontSize": 11,
+            "fontStyle": "italic",
+            "fill": "#4a5568",
+            "align": "center",
+            "baseline": "middle"
+          },
+          "encoding": {
+            "x": {
+              "value": 425
+            },
+            "y": {
+              "value": 50
+            },
+            "text": {
+              "value": [
+                "Overall, Putrajaya and Selangor experience high CPI,",
+                "while Sabah and Perlis experience low CPI."
+              ]
+            }
+          }
         }
-      ],
-      "mark": {
-        "type": "geoshape",
-        "stroke": "white",
-        "strokeWidth": 1
-      },
-      "encoding": {
-        "shape": {
-          "field": "geo",
-          "type": "geojson"
-        },
-        "color": {
-          "field": "logCPI",
-          "type": "quantitative",
-          "title": "Log(CPI)"
-        },
-        "tooltip": [
-          {"field": "state", "type": "nominal", "title": "State"},
-          {"field": "index", "type": "quantitative", "title": "Raw CPI Value", "format": ".1f"},
-          {"field": "logCPI", "type": "quantitative", "title": "Logged CPI Value", "format": ".2f"},
-          {"field": "date", "type": "temporal", "title": "Date", "format": "%B %Y"}
-        ]
-      }
+      ]
     },
     {
       "hconcat": [
@@ -128,10 +159,7 @@
                 "y": {
                   "field": "state",
                   "type": "nominal",
-                  "sort": {
-                    "field": "index",
-                    "order": "descending"
-                  },
+                  "sort": "-x",
                   "title": null,
                   "axis": {
                     "labelLimit": 160
@@ -176,15 +204,19 @@
               ]
             },
             {
-              "data": {
-                "values": [
-                  {
-                    "state": "W.P. Kuala Lumpur",
-                    "x": 137,
-                    "lbl": "▲ Highest"
-                  }
-                ]
-              },
+              "transform": [
+                {
+                  "window": [{"op": "rank", "as": "rank_order"}],
+                  "sort": [{"field": "index", "order": "descending"}]
+                },
+                {
+                  "filter": "datum.rank_order == 1"
+                },
+                {
+                  "calculate": "datum.index + 2",
+                  "as": "text_x"
+                }
+              ],
               "mark": {
                 "type": "text",
                 "align": "left",
@@ -199,12 +231,8 @@
                   "type": "nominal"
                 },
                 "x": {
-                  "field": "x",
+                  "field": "text_x",
                   "type": "quantitative"
-                },
-                "text": {
-                  "field": "lbl",
-                  "type": "nominal"
                 }
               }
             }

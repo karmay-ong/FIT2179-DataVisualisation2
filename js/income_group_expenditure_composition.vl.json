@@ -286,15 +286,63 @@
         ]
       }
     },
+    {
+      "data": {
+        "values": [
+          {
+            "x1": 29.5, "x2": 55, 
+            "y1": 33, "y2": 38.5
+          }
+        ]
+      },
+      "mark": {
+        "type": "rect",
+        "fill": "#f9f9f9",
+        "stroke": "#e2e8f0",
+        "strokeWidth": 1,
+        "cornerRadius": 4,
+        "opacity": 0.95
+      },
+      "encoding": {
+        "x": {"field": "x1", "type": "quantitative"},
+        "x2": {"field": "x2"},
+        "y": {"field": "y1", "type": "quantitative"},
+        "y2": {"field": "y2"}
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x1": -5.5, "x2": 19.5, 
+            "y1": 25.5, "y2": 29.5
+          }
+        ]
+      },
+      "mark": {
+        "type": "rect",
+        "fill": "#f9f9f9",
+        "stroke": "#e2e8f0",
+        "strokeWidth": 1,
+        "cornerRadius": 4,
+        "opacity": 0.95
+      },
+      "encoding": {
+        "x": {"field": "x1", "type": "quantitative"},
+        "x2": {"field": "x2"},
+        "y": {"field": "y1", "type": "quantitative"},
+        "y2": {"field": "y2"}
+      }
+    },
 
     {
       "data": {
         "values": [
           {"x": 30, "y": 38.2, "text": "Low income households allocate a larger proportion"},
           {"x": 30, "y": 36.4, "text": "to essentials, i.e. Food & Shelter, leaving little room"},
-          {"x": 30, "y": 34.6, "text": "for discretionary spending. High income households"},
-          {"x": 30, "y": 32.8, "text": "direct more toward quality of life: Health, Education,"},
-          {"x": 30, "y": 31.0, "text": "Finance & Leisure."}
+          {"x": 30, "y": 34.6, "text": "for discretionary spending."},
+          {"x": -5, "y": 28.8, "text": "High income householdsdirect more toward"},
+          {"x": -5, "y": 27.0, "text": "quality of life: Health, Education, Finance & Leisure."}
         ]
       },
       "mark": {
