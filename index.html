@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Rising Cost of Living in Malaysia</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/vega@5.20.2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.6.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.21.0"></script>
+
+  <link rel="stylesheet" href="https://unpkg.com/purecss@2.0.6/build/pure-min.css"
+        integrity="sha384-Uu6IeWbM+gzNVXJcM9XV3SohHtmWE+3VGi496jvgX1jyvDTXfdK+rfZc8C1Aehk5"
+        crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://unpkg.com/purecss@2.0.6/build/grids-responsive-min.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&display=swap"
+        rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+
+  <div class="pure-g">
+    <div class="pure-u-1" id="maintitle">
+      <p class="eyebrow">FIT2179 Data Visualisation 2</p>
+      <h1>The <span>Rising Cost</span> of Living in Malaysia</h1>
+      <div class="stat-strip">
+        <div class="stat"><span class="num">+24%</span><span class="lbl">Overall CPI rise since 2010</span></div>
+        <div class="stat"><span class="num">RM5,566</span><span class="lbl">Mean monthly household spending</span></div>
+        <div class="stat"><span class="num">No. 2</span><span class="lbl">Main cause of mental stress in Malaysia</span></div>
+        <div class="stat"><span class="num">3.4%</span><span class="lbl">Peak year-on-year inflation (2022)</span></div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="page-wrap">
+    <div class="section-wrap">
+
+      <span class="section-label">Section 1: The Problem Begins</span>
+      <h2>Life in Malaysia Is Becoming More Expensive</h2>
+      <p>For many Malaysians, everyday essentials no longer cost what they used to. 
+         While prices rose gradually during the 2010s, inflation accelerated sharply 
+         after 2021 due to global supply disruptions, commodity shocks, and rising 
+         energy prices. The chart below tracks the full journey of Malaysia's 
+         Consumer Price Index since 2010. <strong>Drag the mini chart</strong> at the
+         bottom to zoom into any period.</p>
+
+      <div class="pure-g">
+        <div class="pure-u-1">
+          <div class="chart-card">
+            <p class="chart-title">Has the Cost of Living Really Worsened?</p>
+            <p class="chart-sub">Malaysia CPI Inflation Percentage · Drag the overview bar below to zoom · Key turning points are annotated</p>
+            <div id="vis_cpi_trend"></div>
+          </div>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote">
+        "But inflation alone does not explain why households feel increasingly pressured. The real burden depends on where Malaysians spend most of their money."
+      </blockquote>
+
+    </div>
+  </div>
+
+
+  <div class="divider"></div>
+
+
+  <div class="white-band">
+  <div class="page-wrap">
+    <div class="section-wrap">
+
+      <span class="section-label">Section 2: Why Households Feel the Pressure</span>
+      <h2>Most Income Already Goes to Essentials</h2>
+      <p>Most Malaysian households already spend the majority of their income on essentials such as
+         housing, food, and transport. As prices rise in these unavoidable categories, many families
+         have limited room to reduce spending. In several states, household expenditure is rising
+         almost as quickly as income.</p>
+
+
+    
+      <div class="pure-g">
+        <div class="pure-u-1">
+          <div class="chart-card">
+            <p class="chart-title">Where Does the Money Go? (2024)</p>
+            <p class="chart-sub">Composition of Mean monthly spending · Mean monthly spending = RM5,566</p>
+            <div id="vis_treemap"></div>
+          </div>
+        </div>
+      </div>
+
+        <div class="pure-u-1">
+          <div class="chart-card">
+            <p class="chart-title">Districts Where Households Are Most Stretched</p>
+            <p class="chart-sub">Each bubble = a district · Colour = socioeconomic region · Bubble size = population · Filter by Region or State using the Filter below.</p>
+            <div id="vis_new_bubble"></div>
+          </div>
+        </div>
+      </div>
+
+            <div class="pure-g">
+        <div class="pure-u-1 pure-u-md-1-2">
+          <div class="chart-card">
+            <p class="chart-title">How Different Income Groups Spend Their Money</p>
+            <p class="chart-sub">Colour = Income Group · Filter by income group using the selector below</p>
+            <div id="vis_radar"></div>
+          </div>
+        </div>
+        <div class="pure-u-1 pure-u-md-1-2">
+          <div class="chart-card">
+            <p class="chart-title">RM100 in 2010 vs RM100 Today — The Shrinking Ringgit</p>
+            <p class="chart-sub">RM100 in 2010 now costs RM119.07, the same money now covers significantly less of the same basket of goods.</p>
+            <div id="vis_basket"></div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <blockquote class="pull-quote">
+        "You can skip a holiday. You can't skip rent, food, or electricity."
+      </blockquote>
+
+      <p>So which expenses are becoming more costly and what is driving the pressure most?</p>
+
+    </div>
+  </div>
+  </div>
+
+
+  <div class="divider"></div>
+
+
+  <div class="page-wrap">
+    <div class="section-wrap">
+
+      <span class="section-label">Section 3: What Is Driving Inflation?</span>
+      <h2>Essential Costs Are Rising the Fastest</h2>
+      <p>The sharpest increases occurred in categories Malaysians rely on daily. Food, restaurants,
+         and housing recorded some of the largest sustained increases over the decade, making inflation
+         especially difficult to avoid. Communications is the only category that has actually become
+         cheaper since 2010.</p>
+
+      <div class="pure-g">
+        <div class="pure-u-1">
+          <div class="chart-card">
+            <p class="chart-title">How Each Category Has Moved Since 2010</p>
+            <p class="chart-sub"><strong>Click category </strong> on the legend to show or hide lines </p>
+            <div id="vis_food_index"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pure-g">
+        <div class="pure-u-1">
+          <div class="chart-card">
+            <p class="chart-title">Which Categories Got More Expensive Since 2015?</p>
+            <p class="chart-sub">Each row = one spending category · <span class="c-amber"><strong>Amber dot</strong></span> = 2015 price · <span class="c-red"><strong>Red dot</strong></span> = rose · <span class="c-green"><strong>Blue dot</strong></span> = fell</p>
+            <div id="vis_lollipop"></div>
+          </div>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote">
+        "However, inflation is not experienced equally across the country."
+      </blockquote>
+
+    </div>
+  </div>
+
+
+  <div class="divider"></div>
+
+\
+  <div class="white-band">
+  <div class="page-wrap">
+    <div class="section-wrap">
+
+      <span class="section-label">Section 4: Where You Live Matters</span>
+      <h2>The Cost of Living Differs Across Malaysia</h2>
+      <p>While inflation affects the entire country, the burden is uneven. Urban regions such as
+         Putrajaya and Kuala Lumpur face stronger housing and service pressures, while other states
+         experience different cost structures shaped by logistics, wages, and local demand.
+         Use the <strong>Select Year slider</strong> inside the chart to see how each state's
+         ranking has shifted since 2010.</p>
+
+
+      <div class="pure-g">
+        <div class="pure-u-1">
+          <div class="chart-card">
+            <p class="chart-title">CPI Across All 16 States - Map, Ranking & History</p>
+            <p class="chart-sub">
+              Use the <strong>Select Year</strong> slider to update the map and bar
+            </p>
+            <div id="vis_state_dashboard"></div>
+          </div>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote">
+        "Although Malaysians are facing rising living costs, the country's inflation experience remains different from many parts of the world."
+      </blockquote>
+
+    </div>
+  </div>
+  </div>
+
+
+  <div class="divider"></div>
+
+
+  <div class="page-wrap">
+    <div class="section-wrap">
+
+      <span class="section-label">Section 5: Malaysia vs the World</span>
+      <h2>Malaysia's Inflation Is Lower But Pressure Remains</h2>
+      <p>Compared to many countries, Malaysia maintained relatively moderate inflation through
+         subsidies and price controls. However, rising global costs and ongoing subsidy rationalisation
+         mean households may continue facing pressure in the years ahead. Use the <strong>year
+         slider</strong> to watch the global inflation map shift from 2015 to 2023.</p>
+
+
+      <div class="pure-g">
+        <div class="pure-u-1">
+          <div class="chart-card">
+            <p class="chart-title">Where in the World Did Prices Rise Fastest?</p>
+            <p class="chart-sub">Annual consumer price inflation by country · <strong>Malaysia is outlined in dark blue</strong> · Hover any country for its exact rate</p>
+            <div id="vis_world_map"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <div class="divider"></div>
+
+
+
+  <div class="white-band">
+  <div class="page-wrap">
+    <div class="section-wrap">
+
+      <span class="section-label">Conclusion</span>
+      <h2>Inflation Is Reshaping Everyday Life in Malaysia</h2>
+      <p>Although Malaysia avoided the extreme inflation seen in many countries, rising prices continue
+         reshaping how households spend, save, and live. As essential costs climb faster than financial
+         flexibility, the cost of living has become not just an economic issue but a daily
+         reality for millions of Malaysians.</p>
+
+      <blockquote class="pull-quote">
+        "As essential costs climb faster than financial flexibility, the cost of living has become not just an economic issue but a daily reality for millions of Malaysians."
+      </blockquote>
+
+    </div>
+  </div>
+  </div>
+
+
+  <div id="footer">
+    <p><strong>The Rising Cost of Living in Malaysia</strong></p>
+    <p>FIT2179 Data Visualisation 2 · Prepared by Kar May Ong 34477241</p>
+    <nav>
+      <a href="https://open.dosm.gov.my/dashboard/consumer-prices" target="_blank">DOSM Consumer Prices</a> ·
+      <a href="chrome-extension://ieepebpjnkhaiioojkepfniodjmjjihl/data/pdf.js/web/viewer.html?file=https://storage.dosm.gov.my/cpi/cpi_2026-04.pdf#page=95&zoom=auto,141,595" target="_blank">Consumer Price Index Report April 2026</a> ·
+      <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG" target="_blank">World Bank WDI</a>
+    </nav>
+  </div>
+
+
+  <script type="text/javascript">
+    vegaEmbed('#vis_cpi_trend',  'js/cpi_inflation_trend.vl.json').catch(console.error);
+    vegaEmbed('#vis_food_index',   'js/food_price_index.vl.json').catch(console.error);
+    vegaEmbed('#vis_lollipop',   'js/cpi_price.vl.json').catch(console.error);
+    vegaEmbed('#vis_treemap',    'js/mean_expenditure_treemap.vl.json').catch(console.error);
+    vegaEmbed('#vis_state_dashboard', 'js/state_cpi.vl.json').catch(console.error);
+    vegaEmbed('#vis_world_map',  'js/global_cpi.vl.json').catch(console.error);
+    vegaEmbed('#vis_basket', 'js/price_comparison.vl.json').catch(console.error);
+    vegaEmbed('#vis_new_bubble', 'js/district_income_expenditure.vl.json').catch(console.error);
+    vegaEmbed('#vis_radar', 'js/income_group_expenditure_composition.vl.json').catch(console.error);
+
+  </script>
+</body>
+</html>
